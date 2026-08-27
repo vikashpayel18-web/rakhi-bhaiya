@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rakhi Surprise 🎀</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Georgia,serif;
+  background:linear-gradient(135deg,#fff1e6,#ffe0e8);
+  color:#57231c;
+  min-height:100vh;
+}
+
+.container{
+  width:92%;
+  max-width:520px;
+  margin:auto;
+  padding:25px 0 50px;
+}
+
+.card{
+  background:#fffaf3;
+  border:2px solid #57231c;
+  border-radius:28px;
+  padding:25px 20px;
+  margin:20px 0;
+  box-shadow:7px 8px 0 #57231c;
+}
+
+h1{
+  font-size:38px;
+  margin:15px 0 8px;
+  text-align:center;
+}
+
+h2{
+  text-align:center;
+  font-size:27px;
+}
+
+.subtitle{
+  text-align:center;
+  font-size:18px;
+  line-height:1.5;
+}
+
+.badge{
+  display:block;
+  width:max-content;
+  margin:auto;
+  background:#8d1742;
+  color:white;
+  padding:10px 18px;
+  border-radius:30px;
+  font-weight:bold;
+}
+
+label{
+  display:block;
+  margin-top:16px;
+  font-weight:bold;
+}
+
+input,textarea{
+  width:100%;
+  padding:13px;
+  margin-top:7px;
+  border:2px solid #57231c;
+  border-radius:13px;
+  font-size:16px;
+  background:white;
+}
+
+textarea{
+  min-height:100px;
+  resize:vertical;
+}
+
+button{
+  width:100%;
+  padding:14px;
+  margin-top:18px;
+  border:2px solid #57231c;
+  border-radius:30px;
+  background:#f5b83d;
+  color:#57231c;
+  font-size:17px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:hover{
+  transform:scale(1.02);
+}
+
+.preview{
+  margin-top:15px;
+  text-align:center;
+}
+
+.preview img{
+  max-width:140px;
+  max-height:140px;
+  border-radius:50%;
+  object-fit:cover;
+  border:4px solid #8d1742;
+}
+
+.brother-box{
+  background:#fff0d0;
+  border:2px dashed #57231c;
+  padding:15px;
+  border-radius:18px;
+  margin-top:15px;
+}
+
+.remove{
+  background:#f08080;
+  padding:9px;
+  font-size:14px;
+}
+
+.hidden{
+  display:none;
+}
+
+.envelope{
+  width:210px;
+  height:135px;
+  background:#f6bd45;
+  border:3px solid #57231c;
+  border-radius:15px;
+  margin:25px auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:45px;
+  cursor:pointer;
+  box-shadow:5px 6px 0 #57231c;
+}
+
+.message{
+  background:#fff0d0;
+  padding:20px;
+  border-radius:20px;
+  line-height:1.7;
+  font-size:18px;
+}
+
+.photo-result{
+  width:170px;
+  height:170px;
+  object-fit:cover;
+  border-radius:50%;
+  border:5px solid #8d1742;
+  display:block;
+  margin:20px auto;
+}
+
+.balloons{
+  display:flex;
+  justify-content:space-around;
+  flex-wrap:wrap;
+  gap:15px;
+  margin:25px 0;
+}
+
+.balloon{
+  width:75px;
+  height:95px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:25px;
+  cursor:pointer;
+  border:2px solid #57231c;
+}
+
+.balloon:nth-child(1){background:#ff8fa3}
+.balloon:nth-child(2){background:#f6bd45}
+.balloon:nth-child(3){background:#b95c83}
+.balloon:nth-child(4){background:#ff9f68}
+
+.final{
+  text-align:center;
+}
+
+.heart{
+  font-size:55px;
+  animation:beat 1s infinite;
+}
+
+@keyframes beat{
+  50%{transform:scale(1.2)}
+}
+
+.small{
+  font-size:13px;
+  text-align:center;
+  opacity:.7;
+}
+
+.confetti{
+  position:fixed;
+  top:-20px;
+  font-size:20px;
+  animation:fall 3s linear forwards;
+  pointer-events:none;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(720deg);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- START PAGE -->
+<section class="card" id="setup">
+
+<span class="badge">🎀 RAKHI SURPRISE 🎀</span>
+
+<h1>Make a Surprise ❤️</h1>
+
+<p class="subtitle">
+Create a little Rakhi surprise for your brother in just a few seconds 🥹
+</p>
+
+<div id="brothers"></div>
+
+<button onclick="addBrother()">➕ Add Another Brother</button>
+
+<label>Your Name</label>
+<input id="sender" placeholder="e.g. Payal">
+
+<button onclick="createSurprise()">
+💝 CREATE SURPRISE
+</button>
+
+<p class="small">
+No account • No fixed photos • Make one for every brother
+</p>
+
+</section>
+
+
+<!-- RESULT -->
+<section class="card hidden" id="result">
+
+<span class="badge">MADE WITH LOVE ❤️</span>
+
+<div id="resultContent"></div>
+
+<button onclick="shareSurprise()">
+🔗 SHARE WITH BROTHER
+</button>
+
+<button onclick="startAgain()">
+🎀 CREATE ANOTHER SURPRISE
+</button>
+
+</section>
+
+</div>
+
+
+<script>
+
+let brotherCount = 0;
+
+function addBrother(){
+
+brotherCount++;
+
+const box=document.createElement("div");
+
+box.className="brother-box";
+
+box.id="brother-"+brotherCount;
+
+box.innerHTML=`
+
+<h3>Brother ${brotherCount} ❤️</h3>
+
+<label>Brother's Name</label>
+
+<input class="bname"
+placeholder="e.g. Bhaiya">
+
+<label>Brother's Photo</label>
+
+<input type="file"
+class="bphoto"
+accept="image/*">
+
+<div class="preview"></div>
+
+<label>Your Message</label>
+
+<textarea class="bmessage"
+placeholder="Write something special for him..."></textarea>
+
+${brotherCount>1?
+'<button class="remove" onclick="this.parentElement.remove()">❌ Remove</button>':
+''}
+
+`;
+
+document.getElementById("brothers").appendChild(box);
+
+const fileInput=box.querySelector(".bphoto");
+const preview=box.querySelector(".preview");
+
+fileInput.addEventListener("change",function(){
+
+const file=this.files[0];
+
+if(file){
+
+const reader=new FileReader();
+
+reader.onload=function(e){
+
+preview.innerHTML=
+`<img src="${e.target.result}">`;
+
+};
+
+reader.readAsDataURL(file);
+
+}
+
+});
+
+}
+
+addBrother();
+
+
+function createSurprise(){
+
+const boxes=document.querySelectorAll(".brother-box");
+
+const sender=document.getElementById("sender").value.trim() || "Your Sister";
+
+let brothers=[];
+
+boxes.forEach(box=>{
+
+const name=box.querySelector(".bname").value.trim() || "Bhaiya";
+
+const message=
+box.querySelector(".bmessage").value.trim()
+||
+"Thank you for always being there for me. Life is better with a brother like you ❤️";
+
+const file=box.querySelector(".bphoto").files[0];
+
+brothers.push({
+name,
+message,
+file
+});
+
+});
+
+let html="";
+
+brothers.forEach((b,index)=>{
+
+let photoHTML="";
+
+if(b.file){
+
+const url=URL.createObjectURL(b.file);
+
+photoHTML=
+`<img class="photo-result" src="${url}">`;
+
+}
+
+html+=`
+
+<div class="brother-result">
+
+<div class="heart">❤️</div>
+
+<h2>Dear ${escapeHTML(b.name)},</h2>
+
+${photoHTML}
+
+<div class="envelope"
+onclick="openMessage(this)">
+💌
+</div>
+
+<div class="message hidden">
+
+${escapeHTML(b.message)}
+
+<br><br>
+
+<strong>
+Happy Raksha Bandhan! 🎀
+</strong>
+
+<br>
+
+<span>
+— ${escapeHTML(sender)}
+</span>
+
+</div>
+
+<div class="balloons">
+
+<div class="balloon"
+onclick="popBalloon(this,'Always got your back ❤️')">
+🎈
+</div>
+
+<div class="balloon"
+onclick="popBalloon(this,'You are my favourite troublemaker 😂')">
+🎈
+</div>
+
+<div class="balloon"
+onclick="popBalloon(this,'Thank you for always being there 🫶')">
+🎈
+</div>
+
+<div class="balloon"
+onclick="popBalloon(this,'Love you Bhaiya ❤️')">
+🎈
+</div>
+
+</div>
+
+<hr>
+
+</div>
+
+`;
+
+});
+
+html+=`
+
+<div class="final">
+
+<h2>
+Happy Raksha Bandhan 🎀
+</h2>
+
+<p>
+Some bonds are full of fights,
+some are full of memories,
+but a brother-sister bond is always special ❤️
+</p>
+
+<p>
+Made with love by <strong>${escapeHTML(sender)}</strong>
+</p>
+
+</div>
+
+`;
+
+document.getElementById("resultContent").innerHTML=html;
+
+document.getElementById("setup").classList.add("hidden");
+
+document.getElementById("result").classList.remove("hidden");
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+confetti();
+
+}
+
+
+function openMessage(envelope){
+
+const message=envelope.nextElementSibling;
+
+message.classList.remove("hidden");
+
+envelope.innerHTML="💖";
+
+}
+
+
+function popBalloon(balloon,text){
+
+balloon.innerHTML="💥";
+
+setTimeout(()=>{
+balloon.style.visibility="hidden";
+},250);
+
+alert(text);
+
+}
+
+
+function startAgain(){
+
+document.getElementById("result").classList.add("hidden");
+
+document.getElementById("setup").classList.remove("hidden");
+
+}
+
+
+async function shareSurprise(){
+
+const text=
+"🎀 I made you a little Rakhi Surprise! ❤️";
+
+if(navigator.share){
+
+try{
+
+await navigator.share({
+title:"Rakhi Surprise 🎀",
+text:text,
+url:window.location.href
+});
+
+}catch(e){}
+
+}else{
+
+navigator.clipboard.writeText(window.location.href);
+
+alert("Link copied! ❤️");
+
+}
+
+}
+
+
+function escapeHTML(str){
+
+return str
+.replaceAll("&","&amp;")
+.replaceAll("<","&lt;")
+.replaceAll(">","&gt;")
+.replaceAll('"',"&quot;")
+.replaceAll("'","&#039;");
+
+}
+
+
+function confetti(){
+
+for(let i=0;i<25;i++){
+
+const c=document.createElement("div");
+
+c.className="confetti";
+
+c.innerHTML=["❤️","🎀","✨","🌸","💗"][Math.floor(Math.random()*5)];
+
+c.style.left=Math.random()*100+"vw";
+
+c.style.animationDelay=Math.random()*1.5+"s";
+
+document.body.appendChild(c);
+
+setTimeout(()=>c.remove(),4000);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
