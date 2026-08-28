@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ Happy Raksha Bandhan Surprise ✨</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        
+        body {
+            background: linear-gradient(135deg, #2d0b3a, #4a154b, #6b114d);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating Audio Control */
+        .music-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 50px;
+            padding: 8px 16px;
+            color: #ffd700;
+            font-size: 0.85rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+        .music-btn:hover { transform: scale(1.05); background: rgba(255, 255, 255, 0.3); }
+
+        /* Card Scaffolding */
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 30px 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            max-width: 420px;
+            width: 90%;
+            text-align: center;
+            z-index: 10;
+            position: relative;
+            margin: 20px auto;
+        }
+
+        h1 { font-family: 'Great Vibes', cursive; font-size: 2.8rem; color: #ffd700; text-shadow: 0 0 15px rgba(255, 215, 0, 0.6); margin-bottom: 5px; }
+        .greeting-name { font-size: 1.2rem; color: #ffeb3b; font-weight: 600; margin-bottom: 15px; }
+        
+        /* Form Inputs */
+        .form-group { text-align: left; margin-bottom: 12px; }
+        label { font-size: 0.8rem; color: #ffd700; font-weight: 600; display: block; margin-bottom: 4px; }
+        input, select { width: 100%; padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.3); background: rgba(0,0,0,0.3); color: #fff; font-size: 0.85rem; outline: none; }
+        input::placeholder { color: #aaa; }
+
+        .btn {
+            background: linear-gradient(45deg, #ff4500, #ff6b81);
+            color: white; border: none; padding: 12px 25px; border-radius: 30px;
+            font-size: 0.95rem; font-weight: bold; cursor: pointer;
+            box-shadow: 0 5px 20px rgba(255, 69, 0, 0.4);
+            transition: 0.3s; width: 100%; margin-top: 10px;
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(255, 69, 0, 0.6); }
+
+        /* Result Link Display */
+        .generated-link-box { display: none; margin-top: 15px; background: rgba(0,0,0,0.6); padding: 15px; border-radius: 15px; border: 1px dashed #ffd700; }
+
+        /* Balloons Effect */
+        .balloon-container { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; z-index: 5; display: none; pointer-events: none; }
+        .balloon { position: absolute; bottom: -100px; width: 45px; height: 60px; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%; animation: floatUp 8s linear infinite; pointer-events: auto; cursor: pointer; }
+        .balloon::after { content: ""; position: absolute; bottom: -12px; left: 50%; transform: translateX(-50%); width: 2px; height: 15px; background: rgba(255, 255, 255, 0.7); }
+        .balloon:nth-child(1) { left: 8%; background: #ff4757; animation-duration: 7s; }
+        .balloon:nth-child(2) { left: 28%; background: #ffa502; animation-duration: 9s; animation-delay: 1s; }
+        .balloon:nth-child(3) { left: 48%; background: #2ed573; animation-duration: 6.5s; animation-delay: 2s; }
+        .balloon:nth-child(4) { left: 68%; background: #1e90ff; animation-duration: 8.5s; animation-delay: 0.5s; }
+        .balloon:nth-child(5) { left: 88%; background: #e84393; animation-duration: 7.5s; animation-delay: 1.5s; }
+        @keyframes floatUp { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(-110vh) rotate(20deg); opacity: 0.2; } }
+
+        /* Envelope Interactive UI */
+        .envelope-wrapper { position: relative; cursor: pointer; margin: 25px auto; width: 180px; height: 120px; background: #ff4757; border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.6); }
+        .envelope-flap { position: absolute; top: 0; left: 0; width: 0; height: 0; border-left: 90px solid transparent; border-right: 90px solid transparent; border-top: 70px solid #ff6b81; transform-origin: top; transition: transform 0.6s ease; z-index: 3; }
+        .envelope-wrapper.open .envelope-flap { transform: rotateX(180deg); }
+        .envelope-heart { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 2.2rem; z-index: 4; }
+
+        .page { display: none; }
+        .page.active { display: block; animation: fadeIn 0.8s ease; }
+        .photo-frame { width: 100%; max-width: 270px; height: 220px; object-fit: cover; border-radius: 18px; border: 3px solid #ffd700; box-shadow: 0 0 20px rgba(255, 215, 0, 0.5); margin: 15px 0; }
+        .message { font-size: 0.95rem; line-height: 1.5; margin-bottom: 15px; color: #f1f1f1; }
+
+        /* Popup Box */
+        .popup-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.7); z-index: 200; align-items: center; justify-content: center; }
+        .popup-content { background: linear-gradient(135deg, #2b1055, #4b125f); border: 2px solid #ffd700; border-radius: 20px; padding: 25px 20px; max-width: 320px; width: 85%; text-align: center; box-shadow: 0 0 25px rgba(255, 215, 0, 0.6); }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+    </style>
+</head>
+<body>
+
+    <!-- Audio Player Toggle -->
+    <button class="music-btn" onclick="toggleMusic()">🎵 <span id="musicText">Play Music</span></button>
+    <audio id="bgMusic" loop src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3"></audio>
+
+    <!-- 1. BUILDER FORM PAGE -->
+    <div class="card" id="formCard" style="display: none;">
+        <h1>Rakhi Surprise Builder</h1>
+        <p style="font-size:0.8rem; margin-bottom: 15px; color:#eee;">Fill details to generate personalized link in 2 mins!</p>
+        
+        <form id="surpriseForm">
+            <div class="form-group">
+                <label>Sister's Name (Aapka Naam):</label>
+                <input type="text" id="sisterName" placeholder="e.g. Payal" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Bhai Ka Naam:</label>
+                <input type="text" id="bhaiName" placeholder="e.g. Bikash" required>
+            </div>
+
+            <div class="form-group">
+                <label>Bhaiya Category:</label>
+                <select id="relationType">
+                    <option value="chota">Chota Bhai (Cute & Naughty)</option>
+                    <option value="bada">Bada Bhai (Loving & Caring)</option>
+                    <option value="cousin">Cousin Brother (Sweet Bond)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Bhai Ki Photo URL:</label>
+                <input type="url" id="bhaiPhoto" placeholder="Paste image link here" required>
+            </div>
+
+            <div class="form-group">
+                <label>Rakhi Photo URL:</label>
+                <input type="url" id="rakhiPhoto" placeholder="Paste Rakhi image link here" required>
+            </div>
+
+            <button type="submit" class="btn">🚀 Generate Link</button>
+        </form>
+
+        <div class="generated-link-box" id="resultBox">
+            <p style="color:#2ed573; font-weight:bold; font-size:0.9rem; margin-bottom:5px;">✨ Link Created Successfully!</p>
+            <input type="text" id="finalUrl" readonly style="margin-bottom:10px; text-align:center;">
+            <button class="btn" style="background:#2ed573;" onclick="copyLink()">📋 Copy Link</button>
+        </div>
+    </div>
+
+    <!-- 2. BROTHER'S SURPRISE VIEW -->
+    <div id="surpriseView" style="display: none; width:100%;">
+        <div class="balloon-container" id="balloonContainer">
+            <div class="balloon" onclick="popBalloon(0)"></div>
+            <div class="balloon" onclick="popBalloon(1)"></div>
+            <div class="balloon" onclick="popBalloon(2)"></div>
+            <div class="balloon" onclick="popBalloon(3)"></div>
+            <div class="balloon" onclick="popBalloon(4)"></div>
+        </div>
+
+        <div class="card">
+            <!-- Page 1: Envelope -->
+            <div class="page active" id="page1">
+                <h1>Happy Raksha Bandhan</h1>
+                <div class="greeting-name" id="viewTitle"></div>
+                
+                <div class="envelope-wrapper" id="envelope" onclick="openEnvelope()">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-heart">💌</div>
+                </div>
+                <p style="font-size:0.85rem; color:#ffd700; font-weight:bold;">👉 Tap Envelope to Open Your Surprise! 🎁</p>
+
+                <div id="afterOpenNav" style="display: none; margin-top: 15px;">
+                    <p class="message" style="font-size: 0.8rem;">Tap floating balloons for sweet notes! 🎈</p>
+                    <button class="btn" onclick="nextPage(2)">See Memories 👉</button>
+                </div>
+            </div>
+
+            <!-- Page 2: Photo Memory -->
+            <div class="page" id="page2">
+                <h2 style="color:#ffd700;">📸 Sweet Memories</h2>
+                <img class="photo-frame" id="viewBrotherPhoto" src="" alt="Brother Photo">
+                <p class="message" id="viewPhotoMsg"></p>
+                <button class="btn" onclick="nextPage(3)">See Your Rakhi 👉</button>
+            </div>
+
+            <!-- Page 3: Special Rakhi -->
+            <div class="page" id="page3">
+                <h2 style="color:#ffd700;">🎁 Special Rakhi</h2>
+                <img class="photo-frame" id="viewRakhiPhoto" src="" alt="Special Rakhi">
+                <p class="message" id="viewRakhiMsg"></p>
+                <button class="btn" onclick="nextPage(1)">🔄 Watch Again</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Balloon Pop Modal -->
+    <div class="popup-modal" id="popupModal">
+        <div class="popup-content">
+            <p id="popupMessage" style="font-size: 1rem; color: #fff; margin-bottom: 15px; line-height: 1.4;"></p>
+            <button class="btn" onclick="closePopup()">Sweet Note! ❤️</button>
+        </div>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        let balloonMsgs = [];
+        let musicPlaying = false;
+
+        // Route between Form or Surprise view
+        if (urlParams.has('bhai') && urlParams.has('sis')) {
+            document.getElementById('surpriseView').style.display = 'block';
+            setupSurpriseView();
+        } else {
+            document.getElementById('formCard').style.display = 'block';
+        }
+
+        // Generate URL Link
+        document.getElementById('surpriseForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const sis = encodeURIComponent(document.getElementById('sisterName').value);
+            const bhai = encodeURIComponent(document.getElementById('bhaiName').value);
+            const rel = encodeURIComponent(document.getElementById('relationType').value);
+            const bPhoto = encodeURIComponent(document.getElementById('bhaiPhoto').value);
+            const rPhoto = encodeURIComponent(document.getElementById('rakhiPhoto').value);
+
+            const baseUrl = window.location.origin + window.location.pathname;
+            const fullLink = `${baseUrl}?sis=${sis}&bhai=${bhai}&rel=${rel}&bp=${bPhoto}&rp=${rPhoto}`;
+
+            document.getElementById('finalUrl').value = fullLink;
+            document.getElementById('resultBox').style.display = 'block';
+        });
+
+        function copyLink() {
+            const input = document.getElementById('finalUrl');
+            input.select();
+            document.execCommand('copy');
+            alert('Link Copied! Send it on WhatsApp 🎉');
+        }
+
+        function toggleMusic() {
+            const audio = document.getElementById('bgMusic');
+            const musicText = document.getElementById('musicText');
+            if (musicPlaying) {
+                audio.pause();
+                musicText.innerText = "Play Music";
+            } else {
+                audio.play();
+                musicText.innerText = "Pause Music";
+            }
+            musicPlaying = !musicPlaying;
+        }
+
+        function setupSurpriseView() {
+            const sis = urlParams.get('sis');
+            const bhai = urlParams.get('bhai');
+            const rel = urlParams.get('rel');
+            const bp = urlParams.get('bp');
+            const rp = urlParams.get('rp');
+
+            document.getElementById('viewBrotherPhoto').src = bp;
+            document.getElementById('viewRakhiPhoto').src = rp;
+
+            if (rel === 'chota') {
+                document.getElementById('viewTitle').innerText = `To My Cute Brother ${bhai} 🐣❤️ (From ${sis})`;
+                document.getElementById('viewPhotoMsg').innerText = `Sabse zyaada pareshan tu hi karta hai, par sabse pyara bhi tu hi hai! Happy Rakhi ${bhai}! 😜❤️`;
+                document.getElementById('viewRakhiMsg').innerText = `Ye special Rakhi mere chote hero ke liye! Tu hamesha aise hi muskuraate rehna! ✨`;
+                balloonMsgs = [
+                    `🎈 Tu mera sabse favorite partner-in-crime hai! 😂❤️`,
+                    `💖 Kitna bhi bada ho jaa ${bhai}, rahega mera chota bhai hi! 😜`,
+                    `🌟 Hamesha aise hi masti karte rehna! 😊`,
+                    `🎁 Tere saare dreams pure ho! ✨`,
+                    `🪔 Love you so much my little champ! ❤️`
+                ];
+            } else if (rel === 'bada') {
+                document.getElementById('viewTitle').innerText = `To My Dearest Bhaiya ${bhai} 💖 (From ${sis})`;
+                document.getElementById('viewPhotoMsg').innerText = `Thank you for always protecting me and guiding me like a pillar of support. Happy Rakhi Bhaiya!`;
+                document.getElementById('viewRakhiMsg').innerText = `This Rakhi is tied with all my love & respect! Happy Raksha Bandhan! ❤️`;
+                balloonMsgs = [
+                    `🎈 You are the best brother in the world! ✨`,
+                    `💖 Blessed to have a protective brother like you! 🎉`,
+                    `🌟 Wishing you endless success & happiness! 😊`,
+                    `🎁 Thank you for always guiding me! ✨`,
+                    `🪔 Happy Raksha Bandhan Bhaiya! ❤️`
+                ];
+            } else {
+                document.getElementById('viewTitle').innerText = `To My Dearest Brother ${bhai} ✨ (From ${sis})`;
+                document.getElementById('viewPhotoMsg').innerText = `Distance doesn't matter, our bond will always remain special. Happy Rakhi ${bhai}!`;
+                document.getElementById('viewRakhiMsg').innerText = `Sending you lots of affection and this special Rakhi! ❤️`;
+                balloonMsgs = [
+                    `🎈 Always proud to have you as my brother! ✨`,
+                    `💖 Sending lots of love & warm wishes! 🎉`,
+                    `🌟 May your life be full of joy! 😊`,
+                    `🎁 Best wishes on Raksha Bandhan! ✨`,
+                    `🪔 Stay blessed always! ❤️`
+                ];
+            }
+        }
+
+        function openEnvelope() {
+            document.getElementById('envelope').classList.add('open');
+            setTimeout(function() {
+                document.getElementById('balloonContainer').style.display = 'block';
+                document.getElementById('afterOpenNav').style.display = 'block';
+            }, 500);
+        }
+
+        function nextPage(num) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page' + num).classList.add('active');
+        }
+
+        function popBalloon(index) {
+            event.target.style.display = 'none';
+            document.getElementById('popupMessage').innerText = balloonMsgs[index];
+            document.getElementById('popupModal').style.display = 'flex';
+        }
+
+        function closePopup() {
+            document.getElementById('popupModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
